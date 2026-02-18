@@ -1,0 +1,112 @@
+{
+    "name": "saiashirwadinformatia/core",
+    "description": "Starter package to work on Sai Ashirwad Informatia projects",
+    "keywords": [
+        "SaiAshirwadInformatia",
+        "laravel",
+        "core"
+    ],
+    "homepage": "https://github.com/saiashirwadinformatia/core",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Sai Ashirwad Informatia",
+            "email": "support@saiashirwad.com",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.1",
+        "ext-zip": "*",
+        "aws/aws-sdk-php": "^3.300",
+        "laravel/framework": "^10.0|^11.0",
+        "lab404/laravel-impersonate": "^1.7",
+        "asantibanez/livewire-charts": "^3.0|dev-l11-compatibility",
+        "laravel/jetstream": "^3.3|^4.0|^5.0",
+        "laravel/sanctum": "^3.0|^4.0",
+        "laravel/octane": "^2.3",
+        "laravel/vapor-cli": "^1.63",
+        "laravel/vapor-core": "^2.33",
+        "league/flysystem-aws-s3-v3": "^3.15",
+        "livewire/livewire": "^2.0|^3.4",
+        "pusher/pusher-php-server": "^7.2",
+        "saiashirwadinformatia/exporter": "*",
+        "saiashirwadinformatia/importer": "*",
+        "saiashirwadinformatia/livewire-tables": "*",
+        "spatie/laravel-activitylog": "^4.8",
+        "spatie/laravel-ignition": "^2.4",
+        "spatie/laravel-translatable": "^6.4",
+        "spatie/laravel-package-tools": "^1.16",
+        "vinkla/hashids": "^11.0|^12.0"
+    },
+    "require-dev": {
+        "barryvdh/laravel-debugbar": "^3.8",
+        "barryvdh/laravel-ide-helper": "^2.15|^3.0",
+        "laravel/pint": "^1.0",
+        "nunomaduro/collision": "^7.5|^8.1",
+        "orchestra/testbench": "^8.0|^9.0",
+        "pestphp/pest": "^2.34",
+        "pestphp/pest-plugin-arch": "^2.0",
+        "pestphp/pest-plugin-faker": "^2.0",
+        "pestphp/pest-plugin-laravel": "^2.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "SaiAshirwadInformatia\\Core\\": "src/",
+            "SaiAshirwadInformatia\\Core\\Database\\Factories\\": "database/factories/",
+            "SaiAshirwadInformatia\\Core\\Database\\Seeders\\": "database/seeders/"
+        },
+        "files": [
+            "src/Helpers/helper.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "SaiAshirwadInformatia\\Core\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": "@php ./vendor/bin/testbench package:discover --ansi",
+        "analyse": "vendor/bin/phpstan analyse",
+        "test": "vendor/bin/pest",
+        "test-coverage": "vendor/bin/pest --coverage",
+        "format": "vendor/bin/pint"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "phpstan/extension-installer": true
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "SaiAshirwadInformatia\\Core\\CoreServiceProvider"
+            ],
+            "aliases": {
+                "Core": "SaiAshirwadInformatia\\Core\\Facades\\Core"
+            }
+        }
+    },
+    "repositories": [
+        {
+            "type": "github",
+            "url": "https://github.com/SaiAshirwadInformatia/importer"
+        },
+        {
+            "type": "github",
+            "url": "https://github.com/SaiAshirwadInformatia/exporter"
+        },
+        {
+            "type": "github",
+            "url": "https://github.com/SaiAshirwadInformatia/livewire-tables"
+        },
+        {
+            "type": "github",
+            "url": "https://github.com/laravel-shift/livewire-charts"
+        }
+    ],
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

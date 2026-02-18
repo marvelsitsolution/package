@@ -1,0 +1,45 @@
+<?php
+
+namespace App\Http\Livewire\Backstage\{{ class }};
+
+use SaiAshirwadInformatia\LivewireTables\Abstracts\TableComponent;
+use Illuminate\Database\Eloquent\Builder;
+
+class {{ class }}Table extends TableComponent
+{
+
+    public function mount()
+    {
+        parent::mount();
+        // TODO
+    }
+
+    public function hasFilters(): string|null
+    {
+        return null;
+    }
+
+    public function resourceName(): string
+    {
+        return '{{ name }}';
+    }
+
+    public function columns(): array
+    {
+        return [
+            [
+                'attribute' => 'name',
+                'sort' => true
+            ]
+            [
+                'title' => 'Action',
+                'tools' => ['edit']
+            ]
+        ];
+    }
+
+    public function query(): Builder|\Illuminate\Database\Query\Builder
+    {
+        return {{ class }}::search($this->search);
+    }
+}

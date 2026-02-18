@@ -1,0 +1,52 @@
+/**
+ Tables
+ */
+.table {
+    @apply table-auto min-w-full;
+}
+
+.table .table-header {
+    @apply bg-gray-800 dark:bg-gray-900 p-2 text-left text-xs leading-4 font-bold uppercase tracking-wider text-white dark:text-gray-400;
+}
+
+.table .table-header a {
+    @apply text-white dark:text-gray-400 font-bold;
+}
+
+.table td {
+    @apply text-xs p-2;
+}
+
+.table tr:last-child td:first-child {
+    @apply rounded-bl-md;
+}
+
+.table tr:last-child td:last-child {
+    @apply rounded-br-md;
+}
+
+.table tr {
+    @apply bg-white dark:bg-gray-700 hover:bg-zinc-200 dark:hover:bg-gray-900 dark:hover:text-gray-300 dark:text-gray-400;
+}
+.table tr:nth-child(odd) {
+    @apply bg-zinc-50 dark:bg-gray-800 hover:bg-zinc-200 dark:hover:bg-gray-900 dark:hover:text-gray-300 dark:text-gray-400;
+}
+
+.table .table-tool {
+    color: #194583;
+    @apply pr-2;
+}
+
+.table .table-tool:hover {
+    color: #194583b8;
+    @apply no-underline;
+}
+.table-filters label {
+    @apply pt-2 text-sm;
+}
+.table-body {
+    td {
+        @apply px-4 py-2;
+    }
+    @apply bg-white dark:bg-gray-700;
+}

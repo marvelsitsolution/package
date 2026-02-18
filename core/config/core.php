@@ -1,0 +1,95 @@
+<?php
+
+// config for SaiAshirwadInformatia/Core
+return [
+    'modules' => [
+        'companies' => true,
+        'projects' => true,
+    ],
+    'models' => [
+        'user' => \App\Models\User::class,
+        'feature' => \SaiAshirwadInformatia\Core\Models\Feature::class,
+        'company' => \SaiAshirwadInformatia\Core\Models\Company::class,
+        'project' => \SaiAshirwadInformatia\Core\Models\Project::class,
+        'industry' => \SaiAshirwadInformatia\Core\Models\Industry::class,
+        'mime' => \SaiAshirwadInformatia\Core\Models\Mime::class,
+        'media' => \SaiAshirwadInformatia\Core\Models\Media::class,
+        'group' => \SaiAshirwadInformatia\Core\Models\Group::class,
+        'user_agent' => \SaiAshirwadInformatia\Core\Models\UserAgent::class,
+        'ip_address' => \SaiAshirwadInformatia\Core\Models\IpAddress::class,
+        'support' => \SaiAshirwadInformatia\Core\Models\Support::class,
+    ],
+    'policies' => [
+        'user' => \SaiAshirwadInformatia\Core\Policies\UserPolicy::class,
+        'company' => \SaiAshirwadInformatia\Core\Policies\CompanyPolicy::class,
+        'project' => \SaiAshirwadInformatia\Core\Policies\ProjectPolicy::class,
+        'industry' => \SaiAshirwadInformatia\Core\Policies\IndustryPolicy::class,
+        'media' => \SaiAshirwadInformatia\Core\Policies\MediaPolicy::class,
+        'group' => \SaiAshirwadInformatia\Core\Policies\GroupPolicy::class,
+        'user_agent' => \SaiAshirwadInformatia\Core\Policies\UserAgentPolicy::class,
+        'ip_address' => \SaiAshirwadInformatia\Core\Policies\IpAddressPolicy::class
+    ],
+    'enums' => [
+        'role' => \SaiAshirwadInformatia\Core\Enums\Role::class,
+        'reporting_columns' => \SaiAshirwadInformatia\Core\Enums\ReportingColumns::class,
+        'feature_type' => \App\Enums\FeatureType::class,
+        'landing_page_type' => \App\Enums\LandingPageType::class,
+        'support_type' => \SaiAshirwadInformatia\Core\Enums\SupportType::class,
+        'support_extras' => \SaiAshirwadInformatia\Core\Enums\SupportExtras::class,
+    ],
+    'controllers' => [
+        'users' => \SaiAshirwadInformatia\Core\Http\Controllers\Backstage\UserController::class,
+        'companies' => \SaiAshirwadInformatia\Core\Http\Controllers\Backstage\CompanyController::class,
+        'industries' => \SaiAshirwadInformatia\Core\Http\Controllers\Backstage\IndustryController::class,
+        'projects' => \SaiAshirwadInformatia\Core\Http\Controllers\Backstage\ProjectController::class,
+        'groups' => \SaiAshirwadInformatia\Core\Http\Controllers\Backstage\GroupController::class,
+        'mime' => \SaiAshirwadInformatia\Core\Http\Controllers\Backstage\MimeController::class,
+        'media' => \SaiAshirwadInformatia\Core\Http\Controllers\Backstage\MediaController::class,
+        'user_agent' => \SaiAshirwadInformatia\Core\Http\Controllers\Backstage\UserAgentController::class,
+        'ip_address' => \SaiAshirwadInformatia\Core\Http\Controllers\Backstage\IpAddressController::class,
+        'support' => \SaiAshirwadInformatia\Core\Http\Controllers\Backstage\SupportController::class,
+        'logs' => \SaiAshirwadInformatia\Core\Http\Controllers\Backstage\LogController::class,
+    ],
+    'mails' => [
+        'account_activation' => \SaiAshirwadInformatia\Core\Mails\AccountActivationMail::class,
+        'account_activated' => \SaiAshirwadInformatia\Core\Mails\AccountActivatedMail::class,
+        'password_changed' => \SaiAshirwadInformatia\Core\Mails\PasswordChangedMail::class,
+        'support_message_received' => \SaiAshirwadInformatia\Core\Mails\SupportMessageReceived::class,
+    ],
+    'tables' => [
+        'users' => 'core::backstage.users.users-table',
+        'industries' => 'core::backstage.industries.industries-table',
+        'companies' => 'core::backstage.companies.companies-table',
+        'projects' => 'core::backstage.projects.projects-table',
+        'groups' => 'core::backstage.groups.groups-table',
+        'mime' => 'core::backstage.mime.mime-table',
+        'media' => 'core::backstage.media.media-table',
+        'user_agent' => 'core::backstage.user_agents.user-agents-table',
+        'ip_address' => 'core::backstage.ip_addresses.ip-addresses-table',
+        'support' => 'core::backstage.supports.supports-table',
+        'logs' => 'core::backstage.logs-table'
+    ],
+    'forms' => [
+        'user' => 'core::backstage.users.user-form',
+        'industry' => 'core::backstage.industries.industry-form',
+        'company' => 'core::backstage.companies.company-form',
+        'project' => 'core::backstage.projects.project-form',
+        'group' => 'core::backstage.groups.group-form',
+        'mime' => 'core::backstage.mime.mime-form'
+    ],
+    'services' => [
+        'media' => \SaiAshirwadInformatia\Core\Services\MediaService::class,
+        'ip' => \SaiAshirwadInformatia\Core\Services\IpService::class,
+        'userAgent' => \SaiAshirwadInformatia\Core\Services\UserAgentService::class
+    ],
+    'authenticated_redirect_to' => 'backstage.dashboard',
+    'tiny_mce' => env('TINY_MCE_KEY'),
+    'fathom_code' => env('FATHOM_CODE'),
+    'google_tag' => env('GOOGLE_TAG_KEY'),
+    'support_mail' => 'support@saiashirwad.com',
+    'activate_whatsapp_notifications' => env('ACTIVATE_WHATSAPP_NOTIFICATIONS', false),
+    'wati_endpoint' => env('WATI_ENDPOINT', 'https://live-mt-server.wati.io'),
+    'wati_tenant_id' => env('WATI_TENANT_ID', '305849'),
+    'wati_token' => env('WATI_TOKEN', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJjMzUwZjI0Yy0xY2U1LTRhYjItODFmZi05OTZmZDQ4OThlMzUiLCJ1bmlxdWVfbmFtZSI6InJvaGFuQHNhaWFzaGlyd2FkLmNvbSIsIm5hbWVpZCI6InJvaGFuQHNhaWFzaGlyd2FkLmNvbSIsImVtYWlsIjoicm9oYW5Ac2FpYXNoaXJ3YWQuY29tIiwiYXV0aF90aW1lIjoiMDIvMjYvMjAyNCAxMTozMjozMyIsImRiX25hbWUiOiJtdC1wcm9kLVRlbmFudHMiLCJ0ZW5hbnRfaWQiOiIzMDU4NDkiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBRE1JTklTVFJBVE9SIiwiZXhwIjoyNTM0MDIzMDA4MDAsImlzcyI6IkNsYXJlX0FJIiwiYXVkIjoiQ2xhcmVfQUkifQ.FF0a5goKgaGM_gNM37bOecx-8bt1tKp_WOYpdy63aBo'),
+    'wati_activate_template' => env('WATI_ACTIVATE_TEMPLATE', 'activate_account_' . explode('.', parse_url(config('app.url'), PHP_URL_HOST))[0]),
+];

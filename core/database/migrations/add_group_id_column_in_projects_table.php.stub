@@ -1,0 +1,15 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up()
+    {
+        Schema::whenTableDoesntHaveColumn('projects', 'group_id', function (Blueprint $table) {
+            $table->foreignIdFor(config('core.models.group'), 'group_id')->nullable()->after('name');
+        });
+    }
+};

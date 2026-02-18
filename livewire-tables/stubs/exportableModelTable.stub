@@ -1,0 +1,74 @@
+<?php
+
+namespace App\Http\Livewire\Backstage\{{ class }};
+
+use SaiAshirwadInformatia\LivewireTables\Abstracts\ExportableTableComponent;
+use Illuminate\Database\Eloquent\Builder;
+
+class {{ class }}Table extends ExportableTableComponent
+{
+
+    public function mount()
+    {
+        parent::mount();
+        // TODO
+    }
+
+    public function hasFilters(): string|null
+    {
+        return null;
+    }
+
+    public function resourceName(): string
+    {
+        return '{{ name }}';
+    }
+
+    public function columns(): array
+    {
+        return [
+            [
+                'attribute' => 'name',
+                'sort' => true
+            ]
+            [
+                'title' => 'Action',
+                'tools' => ['edit']
+            ]
+        ];
+    }
+
+    public function query(): Builder|\Illuminate\Database\Query\Builder
+    {
+        // TODO
+        return {{ class }}::search($this->search);
+    }
+
+    public function csvFields(): \Closure
+    {
+        // TODO
+        return fn ({{ class }} ${{ name }}) => [
+            ${{ name }}->name
+        ];
+    }
+
+    function csvFilename(): string
+    {
+        return str({{ name }})->headline()->plural();
+    }
+
+    function csvColumns(): array
+    {
+        // TODO
+        $columns = [
+            'Name',
+        ];
+
+        return $columns;
+    }
+
+    function csvQuery(): Builder|\Illuminate\Database\Query\Builder
+    {
+        return $this->query();
+    }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "core",
+  "module": "index.ts",
+  "type": "module",
+  "devDependencies": {
+    "bun-types": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "@codemirror/autocomplete": "^6.12.0",
+    "@codemirror/lang-css": "^6.2.1",
+    "@codemirror/language": "^6.10.0",
+    "@codemirror/lint": "^6.5.0",
+    "@codemirror/state": "^6.4.0",
+    "@codemirror/view": "^6.23.1",
+    "choices.js": "^10.2.0",
+    "flatpickr": "^4.6.13"
+  }
+}

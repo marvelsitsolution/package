@@ -1,0 +1,77 @@
+{
+    "name": "saiashirwadinformatia/livewire-tables",
+    "description": "Simplify tables in Laravel using Livewire",
+    "keywords": [
+        "SaiAshirwadInformatia",
+        "laravel",
+        "livewire-tables"
+    ],
+    "homepage": "https://github.com/saiashirwadinformatia/livewire-tables",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Sai Ashirwad Informatia",
+            "email": "support@saiashirwad.com",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.1",
+        "illuminate/contracts": "^10.0|^11.0",
+        "livewire/livewire": "^2.3|^3.0",
+        "saiashirwadinformatia/exporter": "*",
+        "spatie/laravel-package-tools": "^1.16",
+        "ext-zip": "*"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.0",
+        "nunomaduro/collision": "^7.5|^8.0",
+        "orchestra/testbench": "^8.0|^9.0",
+        "pestphp/pest": "^2.0",
+        "pestphp/pest-plugin-arch": "^2.0",
+        "pestphp/pest-plugin-laravel": "^2.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "SaiAshirwadInformatia\\LivewireTables\\": "src/",
+            "SaiAshirwadInformatia\\LivewireTables\\Database\\Factories\\": "database/factories/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "SaiAshirwadInformatia\\LivewireTables\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": "@php ./vendor/bin/testbench package:discover --ansi",
+        "analyse": "vendor/bin/phpstan analyse",
+        "test": "vendor/bin/pest",
+        "test-coverage": "vendor/bin/pest --coverage",
+        "format": "vendor/bin/pint"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "phpstan/extension-installer": true
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "SaiAshirwadInformatia\\LivewireTables\\LivewireTablesServiceProvider"
+            ],
+            "aliases": {
+                "LivewireTables": "SaiAshirwadInformatia\\LivewireTables\\Facades\\LivewireTables"
+            }
+        }
+    },
+    "repositories": [
+        {
+            "type": "github",
+            "url": "https://github.com/SaiAshirwadInformatia/exporter"
+        }
+    ],
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

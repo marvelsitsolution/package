@@ -1,0 +1,38 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+use SaiAshirwadInformatia\Importer\Models\Import;
+
+return new class extends Migration {
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('import_rows', function (Blueprint $table) {
+            $table->id();
+            $table->foreignIdFor(Import::class)->nullable();
+            $table->unsignedInteger('row_number');
+            $table->json('contents');
+            $table->json('errors')->nullable();
+            $table->boolean('has_errors')->virtualAs('errors IS NOT NULL');
+            $table->timestamps();
+
+            $table->index(['import_id', 'has_errors']);
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('import_rows');
+    }
+};
